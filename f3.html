@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decorated CSS Sticker</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e0e0e0;
+            overflow: hidden;
+        }
+
+        /* 1. THE MAIN CONTAINER (The Sticker Base) */
+        .sticker-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* White Die-Cut Border + Drop Shadow */
+            filter: drop-shadow(0 0 0 10px white) 
+                    drop-shadow(12px 18px 25px rgba(0,0,0,0.2));
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .sticker-wrapper:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        /* 2. THE LEAF (Added Detail) */
+        .leaf {
+            position: absolute;
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            border-radius: 0% 100% 0% 100%; /* Classic leaf shape */
+            bottom: 40px;
+            left: 20px;
+            transform: rotate(-15deg);
+            z-index: 0;
+        }
+
+        /* 3. THE PETALS (Refined with Texture) */
+        .petal {
+            position: absolute;
+            width: 55px;
+            height: 95px;
+            background: linear-gradient(to bottom, #ff416c, #ff4b2b);
+            border-radius: 50% 50% 20% 20%;
+            top: 30px;
+            left: calc(50% - 27.5px);
+            transform-origin: center 95px;
+            z-index: 1;
+            /* Subtle petal fold line */
+            border-left: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .p1 { transform: rotate(0deg); }
+        .p2 { transform: rotate(45deg); }
+        .p3 { transform: rotate(90deg); }
+        .p4 { transform: rotate(135deg); }
+        .p5 { transform: rotate(180deg); }
+        .p6 { transform: rotate(225deg); }
+        .p7 { transform: rotate(270deg); }
+        .p8 { transform: rotate(315deg); }
+
+        /* 4. THE CENTER (The Core) */
+        .flower-core {
+            width: 75px;
+            height: 75px;
+            background: radial-gradient(circle at 30% 30%, #f1c40f, #f39c12);
+            border-radius: 50%;
+            z-index: 10;
+            position: relative;
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        /* Seeds/Pollen Detail */
+        .flower-core::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#d35400 1.5px, transparent 1.5px);
+            background-size: 10px 10px;
+            opacity: 0.4;
+        }
+
+        /* 5. THE HOLOGRAPHIC SHINE (The Decoration) */
+        .sticker-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 60%
+            );
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            transition: 0.4s;
+            transform: rotate(25deg);
+        }
+
+        .sticker-wrapper:hover::after {
+            opacity: 1;
+            left: 100%; /* Shine sweeps across on hover */
+            top: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sticker-wrapper">
+        <div class="leaf"></div>
+
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+        
+        <div class="flower-core"></div>
+    </div>
+
+</body>
+</html>
